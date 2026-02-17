@@ -1,0 +1,77 @@
+<div class="container mt-5">
+  <div class="card card-banking">
+    <h3 class="text-dark mb-4">🏦 EMI Calculator</h3>
+
+    <div class="row">
+      <div class="col-md-4">
+        <label class="text-dark">Loan Amount</label>
+        <input type="number" class="form-control"
+               [(ngModel)]="formData.principal">
+      </div>
+
+      <div class="col-md-4">
+        <label class="text-dark">Interest Rate (%)</label>
+        <input type="number" class="form-control"
+               [(ngModel)]="formData.annualInterestRate">
+      </div>
+
+      <div class="col-md-4">
+        <label class="text-dark">Tenure (Months)</label>
+        <input type="number" class="form-control"
+               [(ngModel)]="formData.tenureInMonth">
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <button class="btn btn-banking" (click)="calculate()">
+        Calculate EMI
+      </button>
+
+      <button class="btn btn-success ms-3" (click)="download()">
+        Download PDF
+      </button>
+    </div>
+
+    <hr>
+
+    <div *ngIf="emiResult" class="text-dark">
+      <h5>Monthly EMI: ₹{{emiResult.emi}}</h5>
+      <h6>Total Interest: ₹{{emiResult.totalInterest}}</h6>
+      <h6>Total Payment: ₹{{emiResult.totalPayment}}</h6>
+    </div>
+  </div>
+
+  <!-- EMI Graph -->
+  <!-- <div class="card card-banking mt-4" *ngIf="emiResult">
+    <h4 class="text-dark">📊 EMI Breakdown Graph</h4>
+    <canvas id="emiChart"></canvas>
+  </div> -->
+
+  <!-- Amortization Table -->
+  <div class="card card-banking mt-4" *ngIf="emiResult">
+    <h4 class="text-dark">Amortization Schedule</h4>
+
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped text-dark">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>EMI</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of emiResult.schedule">
+            <td>{{s.month}}</td>
+            <td>{{s.emi}}</td>
+            <td>{{s.principalComponent}}</td>
+            <td>{{s.interestComponent}}</td>
+            <td>{{s.remainingBalance}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
